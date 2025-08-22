@@ -1,0 +1,32 @@
+参照サイト：https://libproc.com/fastapi-connect-postgresql/
+〇crud.py
+　get_user：指定されたuser_idを持つ単一のuserをデータベースから探す
+　get_all_user：すべてのユーザ情報をリストとして取得
+　sqlalchemy psycopg2-binary pydanticの三つをインストール
+〇database.py
+　POSTGRES_：情報を設定、POSTGRES_USERを探しに行っている
+　SQLALCHEMY_DATABASE_URL：SQLAlchemyが理解できる形式の一つの文字列に組み立て
+〇main.py
+　fastapi "uvicorn[standard]" sqlalchemy psycopg2-binary pydanticの三つをインストール
+uv add "fastapi[all]" sqlalchemy psycopg2-binary
+schemos.pyが出力形式を定義している
+
+C:\Users\mukunoki\Desktop\python_uv\rakuten>psql -U postgres -d fastapi -f SchemaDesign.sql
+：これでスキーマの作成が完了した
+
+item.csvをitems.csvに変更
+
+http://127.0.0.1:8000/docs
+ここにログイン
+
+uvicorn main:app --reload
+これで動く
+
+# 「fastapi_shelter_api」フォルダの中の「main」モジュールの「app」を起動
+uvicorn fastapi_shelter_api.main:app --reload
+
+フォルダ名.ファイル名 の形式で指定します。
+
+rakuten\team8\backend\main.py
+
+git clone -b Nari-dev https://github.com/AE-2-Summer-Short-Internship-2025/team8.git
